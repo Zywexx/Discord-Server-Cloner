@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discord Server Cloner</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Discord Cloner</h1>
+            <span class="version">v2.0</span>
+        </header>
+
+        <div class="credits">
+            <div class="author">by <span class="highlight">Zywexx</span></div>
+            <div class="team">Team <span class="highlight">787</span></div>
+        </div>
+
+        <div id="riskModal" class="modal">
+            <div class="modal-content">
+                <h2>⚠️ Risk Uyarısı / Risk Warning</h2>
+                <div class="risk-text">
+                    <p><strong>Türkçe:</strong> Bu eklenti Discord'un Hizmet Şartlarına aykırı olabilir. Hesabınızın yasaklanma riski vardır.</p>
+                    <p><strong>English:</strong> This extension may violate Discord's ToS. Risk of account ban exists.</p>
+                </div>
+                <div class="checkbox-container">
+                    <input type="checkbox" id="acceptRisk">
+                    <label for="acceptRisk">Risleri kabul ediyorum / I accept the risks</label>
+                </div>
+                <button id="acceptBtn" class="btn btn-danger" disabled>Kabul Et / Accept</button>
+            </div>
+        </div>
+
+        <div id="deleteModal" class="modal" style="display: none;">
+            <div class="modal-content" style="border-color: #ff0000;">
+                <h2 style="color: #ff0000;">🗑️ SİLME ONAYI / DELETE CONFIRMATION</h2>
+                <div class="risk-text">
+                    <p><strong>Bu işlem hedef sunucudaki TÜM içeriği silecektir!</strong></p>
+                    <p>Hedef Sunucu ID: <span id="confirmTargetId" style="color: #ff0000; font-weight: bold;"></span></p>
+                    <p>Bu işlem geri alınamaz!</p>
+                    <input type="text" id="confirmText" class="input-field" placeholder="Silmek için 'EVET' yazın / Type 'YES' to delete" style="margin-top: 10px; text-align: center; color: #ff0000;">
+                </div>
+                <button id="confirmDeleteBtn" class="btn btn-danger" style="margin-top: 10px;" disabled>ONAYLA / CONFIRM</button>
+                <button id="cancelDeleteBtn" class="btn" style="margin-top: 5px; background: #5865F2;">İptal / Cancel</button>
+            </div>
+        </div>
+
+        <div class="lang-selector">
+            <button class="lang-btn active" data-lang="tr">🇹🇷 TR</button>
+            <button class="lang-btn" data-lang="en">🇬🇧 EN</button>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <label id="lblToken">Token</label>
+                <button id="autoTokenBtn" class="btn-small">Otomatik Al / Auto Grab</button>
+            </div>
+            <input type="password" id="token" placeholder="Token..." class="input-field">
+            <div id="tokenStatus" class="status hidden">
+                <span id="accountName"></span>
+                <span class="token-valid">✓</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <label id="lblSource">Kaynak Sunucu ID / Source Server ID</label>
+            <input type="text" id="sourceId" placeholder="000000000000000000" class="input-field">
+            
+            <label id="lblTarget" class="mt-2">Hedef Sunucu ID / Target Server ID</label>
+            <input type="text" id="targetId" placeholder="000000000000000000" class="input-field">
+        </div>
+
+        <div class="section" style="background: rgba(237, 66, 69, 0.1); border: 1px solid rgba(237, 66, 69, 0.5);">
+            <div class="checkbox-container" style="margin: 0; background: transparent;">
+                <input type="checkbox" id="deleteFirst" style="width: 20px; height: 20px;">
+                <label for="deleteFirst" style="color: #ed4245; font-weight: bold; margin: 0;">
+                    🗑️ Önce Hedef Sunucuyu Temizle / Delete Target First
+                </label>
+            </div>
+            <p class="warning" style="margin-top: 8px; margin-bottom: 0; font-size: 11px;">
+                Hedefdeki TÜM kanal, kategori ve rolleri siler! / Deletes ALL channels, categories and roles!
+            </p>
+        </div>
+
+        <div class="section">
+            <label id="lblRate">Rate Limit Gecikmesi (ms) / Delay (ms)</label>
+            <input type="number" id="rateLimit" value="1500" min="100" class="input-field">
+            <p class="warning" id="note" style="font-size: 11px; margin-top: 5px;">Düşük süre ban riski! / Low delay = ban risk!</p>
+        </div>
+
+        <div id="progressSection" class="section hidden">
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill"></div>
+            </div>
+            <p id="statusText" class="status-text">Hazır / Ready</p>
+            <p id="detailText" style="font-size: 11px; color: #72767d; text-align: center; margin-top: 5px;"></p>
+        </div>
+
+        <button id="startBtn" class="btn btn-primary">
+            <span id="btnStart">BAŞLAT / START</span>
+        </button>
+
+        <div class="links">
+            <a href="https://github.com/Zywexx" target="_blank" class="link">GitHub</a>
+            <a href="https://discord.gg/CUFXct9PNz" target="_blank" class="link">Discord 787</a>
+        </div>
+
+        <div class="footer">
+            <p>Open Source / Açık Kaynak</p>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
